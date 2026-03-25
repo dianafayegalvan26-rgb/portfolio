@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple Interest Calculator — Diana Faye</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #050508; --bg2: #08090f; --card: #0d0e1a;
+      --border: #1a1b30; --border2: #252640;
+      --blue: #2563eb; --blue2: #3b82f6; --blue3: #93c5fd;
+      --pink: #ec4899; --pink2: #f472b6;
+      --grad: linear-gradient(135deg,#2563eb 0%,#ec4899 100%);
+      --grad2: linear-gradient(135deg,#3b82f6 0%,#f472b6 100%);
+      --text: #e2e4f0; --muted: #6b7280; --white: #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 64px;
+      background: rgba(5,5,8,0.90); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; letter-spacing: 2px;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    .nav-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--muted); font-size: .82rem; font-weight: 500;
+      text-decoration: none; letter-spacing: .5px; transition: color .25s;
+    }
+    .nav-back:hover { color: var(--pink2); }
+    .nav-back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+    /* PAGE */
+    .page-wrap {
+      max-width: 560px; margin: 0 auto;
+      padding: 130px 24px 80px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .proj-label {
+      font-size: .68rem; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--pink2); margin-bottom: 4px;
+    }
+    .proj-heading {
+      font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+      color: var(--white); text-align: center; margin-bottom: 6px;
+    }
+    .proj-heading span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .proj-sub { color: var(--muted); font-size: .88rem; text-align: center; margin-bottom: 36px; line-height: 1.7; }
+    .divider { width: 50px; height: 3px; border-radius: 2px; background: var(--grad); margin-bottom: 40px; }
+
+    /* CARD */
+    .calc-card {
+      width: 100%; background: var(--card);
+      border: 1px solid var(--border); border-radius: 20px;
+      padding: 36px 32px; position: relative; overflow: hidden;
+    }
+    .calc-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 90% 10%, rgba(37,99,235,.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .form-group { margin-bottom: 22px; }
+    label {
+      display: block; font-size: .78rem; font-weight: 600;
+      color: var(--muted); letter-spacing: .8px; text-transform: uppercase; margin-bottom: 8px;
+    }
+    input {
+      width: 100%; padding: 13px 16px;
+      background: var(--bg2); border: 1px solid var(--border2);
+      border-radius: 10px; color: var(--white);
+      font-family: 'DM Sans', sans-serif; font-size: .92rem;
+      outline: none; transition: border-color .25s, box-shadow .25s;
+    }
+    input:focus { border-color: var(--blue2); box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
+    input::placeholder { color: var(--muted); }
+
+    .calc-btn {
+      width: 100%; padding: 14px;
+      background: var(--grad); border: none; border-radius: 10px;
+      color: #fff; font-family: 'Syne', sans-serif; font-size: .88rem; font-weight: 700;
+      cursor: pointer; letter-spacing: .5px;
+      transition: transform .2s, box-shadow .2s; margin-top: 6px;
+      box-shadow: 0 4px 24px rgba(236,72,153,.25);
+    }
+    .calc-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(236,72,153,.4); }
+    .calc-btn:active { transform: translateY(0); }
+
+    .result-box {
+      margin-top: 28px; padding: 24px;
+      background: rgba(37,99,235,.06); border: 1px solid rgba(37,99,235,.2);
+      border-radius: 14px; text-align: center; display: none;
+    }
+    .result-box.show { display: block; }
+    .result-label { font-size: .72rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--blue3); margin-bottom: 8px; }
+    .result-value {
+      font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800;
+      background: var(--grad2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .result-breakdown { margin-top: 14px; display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+    .breakdown-item { text-align: center; }
+    .breakdown-item .b-label { font-size: .68rem; color: var(--muted); letter-spacing: .5px; text-transform: uppercase; margin-bottom: 4px; }
+    .breakdown-item .b-val { font-size: .9rem; font-weight: 700; color: var(--white); }
+
+    .error { color: #f87171; font-size: .8rem; margin-top: 6px; display: none; }
+    .error.show { display: block; }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 24px;
+      border-top: 1px solid var(--border);
+      font-size: .72rem; color: var(--muted);
+    }
+    footer span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+
+    @media(max-width:600px) {
+      nav { padding: 16px 20px; }
+      .page-wrap { padding: 110px 16px 60px; }
+      .calc-card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">DIANA FAYE</a>
+  <a class="nav-back" href="index.html#outputs">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to Portfolio
+  </a>
+</nav>
+
+<div class="page-wrap">
+  <p class="proj-label">Project 01</p>
+  <h1 class="proj-heading">Simple <span>Interest Calculator</span></h1>
+  <p class="proj-sub">Compute simple interest instantly — just enter your principal, annual rate, and time period.</p>
+  <div class="divider"></div>
+
+  <div class="calc-card">
+    <div class="form-group">
+      <label>Principal Amount (₱)</label>
+      <input type="number" id="principal" placeholder="e.g. 10000" min="0" />
+    </div>
+    <div class="form-group">
+      <label>Annual Interest Rate (%)</label>
+      <input type="number" id="rate" placeholder="e.g. 5" min="0" max="100" step="0.01" />
+    </div>
+    <div class="form-group">
+      <label>Time Period (Years)</label>
+      <input type="number" id="time" placeholder="e.g. 3" min="0" step="0.5" />
+    </div>
+    <p class="error" id="errorMsg">⚠ Please fill in all fields with valid positive numbers.</p>
+    <button class="calc-btn" onclick="calculate()">Calculate Interest</button>
+
+    <div class="result-box" id="resultBox">
+      <p class="result-label">Simple Interest</p>
+      <p class="result-value" id="siResult">—</p>
+      <div class="result-breakdown">
+        <div class="breakdown-item">
+          <div class="b-label">Principal</div>
+          <div class="b-val" id="bPrincipal">—</div>
+        </div>
+        <div class="breakdown-item">
+          <div class="b-label">Total Amount</div>
+          <div class="b-val" id="bTotal">—</div>
+        </div>
+        <div class="breakdown-item">
+          <div class="b-label">Rate × Time</div>
+          <div class="b-val" id="bRateTime">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 <span>GALVAN, DIANA FAYE J.</span> · Project 01</p>
+</footer>
+
+<script>
+  function calculate() {
+    const p = parseFloat(document.getElementById('principal').value);
+    const r = parseFloat(document.getElementById('rate').value);
+    const t = parseFloat(document.getElementById('time').value);
+    const err = document.getElementById('errorMsg');
+    const box = document.getElementById('resultBox');
+
+    if (isNaN(p) || isNaN(r) || isNaN(t) || p <= 0 || r <= 0 || t <= 0) {
+      err.classList.add('show');
+      box.classList.remove('show');
+      return;
+    }
+    err.classList.remove('show');
+
+    const si = (p * r * t) / 100;
+    const total = p + si;
+    const fmt = n => '₱' + n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    document.getElementById('siResult').textContent = fmt(si);
+    document.getElementById('bPrincipal').textContent = fmt(p);
+    document.getElementById('bTotal').textContent = fmt(total);
+    document.getElementById('bRateTime').textContent = r + '% × ' + t + 'yr';
+    box.classList.add('show');
+  }
+
+  // Allow Enter key
+  document.querySelectorAll('input').forEach(inp => {
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') calculate(); });
+  });
+</script>
+</body>
+</html>

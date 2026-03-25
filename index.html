@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diana Faye J. Galvan — Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAV
+════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-logo">DIANA FAYE</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#outputs">My Outputs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section id="home">
+  <div class="hero-left fade-up">
+    <div class="hero-badge"><span></span>Open to opportunities</div>
+    <p class="hero-greeting">Hi there, I'm</p>
+    <h1 class="hero-name">
+      GALVAN,<br>
+      <span class="gradient-text">DIANA FAYE J.</span>
+    </h1>
+    <span class="hero-course">BSIT 3B · IT Student</span>
+    <p class="hero-desc">
+      A passionate IT student who loves designing and building things.
+      Currently exploring frontend development and UI/UX design, with a drive
+      to lead projects and turn ideas into real experiences.
+    </p>
+    <div class="hero-btns">
+      <a href="#outputs" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right fade-up" style="transition-delay:.2s">
+    <div class="photo-wrap">
+      <div class="photo-glow"></div>
+
+      <div class="stat-chip">
+        <div class="icon">🎨</div>
+        <div>
+          <div class="label">UI/UX Design</div>
+          <div class="val">80% Proficiency</div>
+        </div>
+      </div>
+
+      <div class="stat-chip">
+        <div class="icon">🚀</div>
+        <div>
+          <div class="label">Projects Done</div>
+          <div class="val">4 Outputs</div>
+        </div>
+      </div>
+
+      <div class="photo-border">
+        <div class="photo-inner">
+            <div class="photo-placeholder">
+            <img src="diana.jpg" alt="Diana Faye Galvan" />
+          <div class="photo-placeholder">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <p>Add your photo here</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="photo-tag">BSIT 3B · Tayum, CAR</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     ABOUT
+════════════════════════════════════════ -->
+<section id="about">
+  <p class="section-label fade-up">About Me</p>
+  <h2 class="section-title fade-up">Here are some <span>facts about me</span></h2>
+  <div class="divider fade-up"></div>
+
+  <div class="about-grid">
+    <div class="about-card fade-up">
+      <div class="card-icon">🏅</div>
+      <h3>Athletic &amp; Driven</h3>
+      <p>I love sports and embrace the discipline it brings. That same energy fuels me as an IT student — always eager to learn and figure things out independently.</p>
+    </div>
+
+    <div class="about-card fade-up" style="transition-delay:.1s">
+      <div class="card-icon">📚</div>
+      <h3>Growth-Oriented Learner</h3>
+      <p>I am always eager to learn and improve. I may still be at the beginning of my journey, but I actively seek new experiences and challenges that help me grow in the field</p>
+    </div>
+
+    <div class="about-card fade-up" style="transition-delay:.2s">
+      <div class="card-icon">🎯</div>
+      <h3>Determined & Responsible</h3>
+      <p>Managing both school and athletics has shaped me into someone who is responsible, focused, and determined. I take my commitments seriously and always strive to give my best in everything I do.</p>
+    </div>
+
+    <div class="about-card fade-up" style="transition-delay:.3s">
+      <div class="card-icon">💡</div>
+      <h3>Future IT Professional</h3>
+      <p>I believe in continuous growth and self-development. Step by step, I am building my skills and working toward becoming a capable and well-rounded professional in the IT industry.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SKILLS
+════════════════════════════════════════ -->
+<section id="skills">
+  <p class="section-label fade-up">What I Know</p>
+  <h2 class="section-title fade-up">My <span>Capabilities</span></h2>
+  <div class="divider fade-up"></div>
+
+  <div class="skills-container">
+    <div class="skill-item fade-up">
+      <div class="skill-header">
+        <span class="skill-name">HTML</span>
+        <span class="skill-pct">30%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" data-target="30"></div></div>
+    </div>
+
+    <div class="skill-item fade-up" style="transition-delay:.08s">
+      <div class="skill-header">
+        <span class="skill-name">Java</span>
+        <span class="skill-pct">10%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" data-target="10"></div></div>
+    </div>
+
+    <div class="skill-item fade-up" style="transition-delay:.16s">
+      <div class="skill-header">
+        <span class="skill-name">CSS</span>
+        <span class="skill-pct">40%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" data-target="40"></div></div>
+    </div>
+
+    <div class="skill-item fade-up" style="transition-delay:.24s">
+      <div class="skill-header">
+        <span class="skill-name">Javascript</span>
+        <span class="skill-pct">20%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" data-target="20"></div></div>
+    </div>
+
+    <div class="skill-item fade-up" style="transition-delay:.32s">
+      <div class="skill-header">
+        <span class="skill-name">UI/UX Design (Figma)</span>
+        <span class="skill-pct">80%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" data-target="80"></div></div>
+    </div>
+
+    <div class="skills-tags fade-up" style="transition-delay:.4s">
+      <span class="tag">Figma</span>
+      <span class="tag">Project Management</span>
+      <span class="tag">Frontend Dev</span>
+      <span class="tag">UI/UX Research</span>
+      <span class="tag">Team Leadership</span>
+      <span class="tag">Problem Solving</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     OUTPUTS
+════════════════════════════════════════ -->
+
+
+<section id="outputs">
+    
+  <p class="section-label fade-up">Portfolio</p>
+  <h2 class="section-title fade-up">My <span>Outputs</span></h2>
+  <div class="divider fade-up"></div>
+
+  <div class="outputs-grid">
+    <a class="project-card fade-up" href="project1.html" target="_blank">
+      <div class="proj-icon" style="background:rgba(37,99,235,.12)">🧮</div>
+      <span class="proj-num">Project 01</span>
+      <h3 class="proj-title">Simple Interest Calculator</h3>
+      <p class="proj-desc">A clean calculator that computes simple interest based on principal, rate, and time inputs.</p>
+      <span class="proj-link">View Project →</span>
+    </a>
+
+    <a class="project-card fade-up" href="project2.html" target="_blank" style="transition-delay:.07s">
+      <div class="proj-icon" style="background:rgba(236,72,153,.1)">🪪</div>
+      <span class="proj-num">Project 02</span>
+      <h3 class="proj-title">Personal Info Display Card</h3>
+      <p class="proj-desc">An elegant card component that displays personal information in a structured, readable format.</p>
+      <span class="proj-link">View Project →</span>
+    </a>
+
+    <a class="project-card fade-up" href="project3.html" target="_blank" style="transition-delay:.14s">
+      <div class="proj-icon" style="background:rgba(59,130,246,.1)">📐</div>
+      <span class="proj-num">Project 03</span>
+      <h3 class="proj-title">Multi-Unit Converter</h3>
+      <p class="proj-desc">Converts between multiple units of measurement — length, weight, temperature, and more.</p>
+      <span class="proj-link">View Project →</span>
+    </a>
+
+    <a class="project-card fade-up" href="project4.html" target="_blank" style="transition-delay:.21s">
+      <div class="proj-icon" style="background:rgba(236,72,153,.1)">🔐</div>
+      <span class="proj-num">Project 04</span>
+      <h3 class="proj-title">Password Strength Checker</h3>
+      <p class="proj-desc">Analyzes password strength in real time, giving instant feedback on security level.</p>
+      <span class="proj-link">View Project →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CONTACT
+════════════════════════════════════════ -->
+<section id="contact">
+  <p class="section-label fade-up">Let's Connect</p>
+  <h2 class="section-title fade-up">Get in <span>Touch</span></h2>
+  <div class="divider fade-up"></div>
+  <p class="contact-sub fade-up">
+    Feel free to reach out on social media. I'm always open to collaboration, feedback, or just a friendly chat!
+  </p>
+  <div class="socials fade-up">
+    <a class="social-card" href="https://instagram.com/yanieeexxs" target="_blank">
+      <div class="s-icon">
+        <img  class="social-img" src="ig.png" alt="Instagram" />
+      </div>
+      <div>
+        <div class="s-label">Instagram</div>
+        <div class="s-handle">@yanieeexxs</div>
+      </div>
+    </a>
+    <a class="social-card" href="https://www.facebook.com/itsmeDianaFayeGalvan" target="_blank">
+      <div class="s-icon">
+        <img class="social-img" src="fb.png" alt="Facebook" />
+      </div>
+      <div>
+        <div class="s-label">Facebook</div>
+        <div class="s-handle">Diana Faye Galvan</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer>
+  <p>© 2025 <span>GALVAN, DIANA FAYE J.</span> · Designed &amp; Built with ❤️</p>
+</footer>
+
+<!-- Scroll to Top Button -->
+<button id="scrollTop">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>

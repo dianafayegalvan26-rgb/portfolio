@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Personal Info Card — Diana Faye</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #050508; --bg2: #08090f; --card: #0d0e1a;
+      --border: #1a1b30; --border2: #252640;
+      --pink: #ec4899; --pink2: #f472b6; --pink3: #fbcfe8;
+      --blue2: #3b82f6; --blue3: #93c5fd;
+      --grad: linear-gradient(135deg,#2563eb 0%,#ec4899 100%);
+      --grad2: linear-gradient(135deg,#3b82f6 0%,#f472b6 100%);
+      --text: #e2e4f0; --muted: #6b7280; --white: #ffffff;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 64px; background: rgba(5,5,8,0.90); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; letter-spacing: 2px;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    .nav-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--muted); font-size: .82rem; font-weight: 500;
+      text-decoration: none; letter-spacing: .5px; transition: color .25s;
+    }
+    .nav-back:hover { color: var(--pink2); }
+    .nav-back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+    .page-wrap {
+      max-width: 680px; margin: 0 auto;
+      padding: 130px 24px 80px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .proj-label { font-size: .68rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--pink2); }
+    .proj-heading { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--white); text-align: center; margin: 6px 0; }
+    .proj-heading span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .proj-sub { color: var(--muted); font-size: .88rem; text-align: center; margin-bottom: 36px; line-height: 1.7; }
+    .divider { width: 50px; height: 3px; border-radius: 2px; background: var(--grad); margin-bottom: 40px; }
+
+    /* ── INFO CARD ── */
+    .info-card {
+      width: 100%; background: var(--card);
+      border: 1px solid var(--border); border-radius: 24px;
+      overflow: hidden; position: relative;
+    }
+    .card-banner {
+      height: 110px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #6b21a8 50%, #be185d 100%);
+      position: relative;
+    }
+    .avatar-wrap {
+      position: absolute; bottom: -42px; left: 36px;
+      width: 84px; height: 84px; border-radius: 50%;
+      background: var(--grad); padding: 3px;
+    }
+    .avatar-inner {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: var(--card); display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; overflow: hidden;
+    }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
+
+    .card-body { padding: 54px 36px 32px; }
+    .card-name { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--white); margin-bottom: 2px; }
+    .card-role {
+      font-size: .78rem; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--pink2); margin-bottom: 20px;
+    }
+
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    .info-field {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .field-label { font-size: .65rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+    .field-val { font-size: .88rem; font-weight: 600; color: var(--white); }
+
+    .bio-field {
+      grid-column: 1 / -1;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .bio-text { font-size: .86rem; color: var(--muted); line-height: 1.75; }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .badge {
+      padding: 5px 14px; border-radius: 100px;
+      font-size: .72rem; font-weight: 600; letter-spacing: .5px;
+      border: 1px solid;
+    }
+    .badge-blue { background: rgba(37,99,235,.1); border-color: rgba(59,130,246,.3); color: var(--blue3); }
+    .badge-pink { background: rgba(236,72,153,.1); border-color: rgba(244,114,182,.3); color: var(--pink2); }
+
+    footer { text-align: center; padding: 24px; border-top: 1px solid var(--border); font-size: .72rem; color: var(--muted); }
+    footer span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+
+    @media(max-width:600px) {
+      nav { padding: 16px 20px; }
+      .page-wrap { padding: 110px 16px 60px; }
+      .card-body { padding: 54px 20px 24px; }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">DIANA FAYE</a>
+  <a class="nav-back" href="index.html#outputs">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to Portfolio
+  </a>
+</nav>
+
+<div class="page-wrap">
+  <p class="proj-label">Project 02</p>
+  <h1 class="proj-heading">Personal Info <span>Display Card</span></h1>
+  <p class="proj-sub">A structured, elegant card component that presents personal information in a clean and readable layout.</p>
+  <div class="divider"></div>
+
+  <div class="info-card">
+    <div class="card-banner">
+      <div class="avatar-wrap">
+        <div class="avatar-inner">
+          <img src="diana.jpg" alt="Diana Faye" onerror="this.style.display='none';this.parentElement.textContent='👩‍💻'" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="card-name">Galvan, Diana Faye J.</div>
+      <div class="card-role">BSIT 3B · IT Student</div>
+
+      <div class="info-grid">
+        <div class="info-field">
+          <div class="field-label">📍 Location</div>
+          <div class="field-val">Tayum, Abra, CAR</div>
+        </div>
+        <div class="info-field">
+          <div class="field-label">🎓 Program</div>
+          <div class="field-val">Bachelor of Science in IT</div>
+        </div>
+        <div class="info-field">
+          <div class="field-label">📅 Year Level</div>
+          <div class="field-val">3rd Year — Block B</div>
+        </div>
+        <div class="info-field">
+          <div class="field-label">🎨 Specialty</div>
+          <div class="field-val">UI/UX Design (Figma)</div>
+        </div>
+        <div class="info-field bio-field">
+          <div class="field-label">📝 About</div>
+          <div class="bio-text">A passionate IT student who loves designing and building things. Currently exploring frontend development and UI/UX design, with a drive to lead projects and turn ideas into real experiences.</div>
+        </div>
+      </div>
+
+      <div class="badges">
+        <span class="badge badge-blue">Frontend Dev</span>
+        <span class="badge badge-pink">UI/UX Design</span>
+        <span class="badge badge-blue">Figma</span>
+        <span class="badge badge-pink">Team Leadership</span>
+        <span class="badge badge-blue">Problem Solving</span>
+        <span class="badge badge-pink">Open to Opportunities</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 <span>GALVAN, DIANA FAYE J.</span> · Project 02</p>
+</footer>
+</body>
+</html>
